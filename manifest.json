@@ -1,0 +1,11 @@
+{
+  "background_color": "#357a92",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Bachelor Meal",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "BMS",
+  "start_url": "/",
+  "theme_color": "#35bf8f"
+}
