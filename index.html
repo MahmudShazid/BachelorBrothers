@@ -59,4 +59,1102 @@
         .btn:active { transform: scale(0.98); }
         .btn-meal { background: var(--success-grad); color: white; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25); }
         .btn-bazar { background: var(--primary-grad); color: white; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25); }
-        .btn-fixed { background:
+        .btn-fixed { background: var(--warning-grad); color: white; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25); }
+        .btn-pdf { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3); }
+
+        .header-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid #334155; border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+        }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+        .live-status { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); font-weight: 600; }
+        .live-status.offline { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.3); }
+        .btn-small { font-size: 11px; padding: 5px 10px; border-radius: 20px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; font-weight: 600; cursor: pointer; }
+        .btn-lock { border-color: #f59e0b; color: #fbbf24; }
+        .btn-lock.unlocked { background: #f59e0b; color: #0f172a; }
+        .mess-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .code-pill { font-size: 11.5px; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); padding: 4px 10px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+
+        .reminder-banner {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(245, 158, 11, 0.16));
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 14px; padding: 11px 13px; margin-bottom: 14px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .reminder-text { font-size: 12px; color: #fde68a; line-height: 1.4; }
+        .reminder-btn { background: #f59e0b; color: #0f172a; border: none; padding: 7px 11px; border-radius: 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+
+        .tab-content { display: none; animation: fadeIn 0.2s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-title { font-size: 13.5px; font-weight: 700; color: #38bdf8; margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-bottom: 8px; }
+        .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+        .quick-meal-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8px; align-items: center; padding: 8px 10px; background: var(--bg-input); border-radius: 10px; margin-bottom: 6px; border: 1px solid #334155; }
+        .list-container { max-height: 240px; overflow-y: auto; border: 1px solid #334155; border-radius: 14px; background: var(--bg-input); margin-bottom: 12px; }
+        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #1e293b; font-size: 12.5px; gap: 6px; }
+        .action-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .btn-icon-edit { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; padding: 4px 7px; font-size: 11px; cursor: pointer; }
+        .btn-icon-del { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; padding: 4px 7px; font-size: 11px; font-weight: bold; cursor: pointer; }
+
+        .member-header { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr 28px; gap: 5px; font-size: 10.5px; color: var(--text-muted); font-weight: 700; padding: 0 2px 6px; text-align: center; }
+        .member-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr 28px; gap: 5px; align-items: center; margin-bottom: 8px; }
+        .stat-pill { background: var(--bg-panel); border: 1px solid #334155; border-radius: 9px; padding: 7px 2px; text-align: center; font-size: 11px; font-weight: 700; color: var(--primary); line-height: 1.25; }
+        .btn-remove { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); border-radius: 9px; height: 38px; font-weight: bold; cursor: pointer; }
+
+        .summary-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .card { background: var(--bg-panel); padding: 11px; border-radius: 12px; text-align: center; border: 1px solid #334155; }
+        .card span { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+        .card strong { font-size: 15.5px; color: var(--text-main); }
+        .manager-cash-box {
+            background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 10px 12px; border-radius: 12px; margin-bottom: 12px; font-size: 12px; color: #a7f3d0;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+        }
+        .result-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg-panel); border-radius: 12px; margin-bottom: 9px; border-left: 4px solid #f59e0b; font-size: 13px; }
+        .result-item.get { border-left-color: #10b981; }
+        .result-item.running { border-left-color: #38bdf8; padding: 10px 12px; }
+        .sub-tag { display: block; font-size: 10.5px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+        .info-banner {
+            background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #7dd3fc; padding: 9px 12px; border-radius: 11px; font-size: 11.5px; margin-bottom: 12px; line-height: 1.45;
+        }
+
+        .feed-card {
+            background: var(--bg-panel); border: 1px solid #334155; border-radius: 14px;
+            padding: 13px; margin-bottom: 10px; position: relative;
+        }
+        .feed-card.solved { opacity: 0.6; border-style: dashed; }
+        .feed-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 6px; }
+        .badge-need { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+        .badge-avail { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+        .badge-solved { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+        .feed-area { font-size: 13.5px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+        .feed-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; margin-bottom: 10px; }
+        .feed-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 9px; }
+        .feed-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+        .btn-call { flex: 1; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; text-align: center; }
+        .btn-wa { flex: 1; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; text-align: center; }
+        .btn-solve { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); padding: 7px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(12px);
+            border-top: 1px solid #334155; z-index: 9999;
+            display: none; justify-content: center;
+            padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+            box-shadow: 0 -6px 20px rgba(0,0,0,0.6);
+        }
+        .bottom-nav-inner { max-width: 600px; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .nav-item {
+            background: transparent; border: none; color: var(--text-muted);
+            padding: 7px 2px; border-radius: 12px; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            font-size: 11px; font-weight: 700; transition: 0.2s;
+        }
+        .nav-item .nav-icon { font-size: 19px; line-height: 1; }
+        .nav-item.active { background: rgba(56, 189, 248, 0.16); color: var(--primary); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="globalErrorBox" style="display:none; background:#7f1d1d; color:#fecaca; padding:10px; border-radius:10px; font-size:12px; margin-bottom:12px; border:1px solid #ef4444;"></div>
+
+    <!-- স্ক্রিন ১: মেস লগইন অথবা নতুন মেস তৈরি -->
+    <div id="messAuthScreen">
+        <div id="jsReadyBadge" style="text-align:center; font-size:11px; color:#f87171; margin-bottom:6px;">⏳ লোড হচ্ছে...</div>
+        <div class="brand-hero">
+            <div class="brand-logo">🏠</div>
+            <h2 style="margin:0; font-size:22px;">Bachelor Brothers</h2>
+            <p style="color:#94a3b8; font-size:13px; margin:6px 0 0;">স্মার্ট মেস ম্যানেজমেন্ট ও ব্যাচেলর কমিউনিটি</p>
+        </div>
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab-btn active" id="btnTabJoin">মেসে প্রবেশ করুন</button>
+            <button type="button" class="auth-tab-btn" id="btnTabCreate">+ নতুন মেস তৈরি</button>
+        </div>
+        <div id="joinMessForm" class="box-panel">
+            <div class="input-group">
+                <label>মেস কোড (Mess ID)</label>
+                <input type="text" id="joinMessIdInput" placeholder="যেমন: bachelor-brothers" autocapitalize="none" autocorrect="off">
+            </div>
+            <button type="button" class="btn btn-bazar" id="btnJoinSubmit">মেসে প্রবেশ করুন</button>
+            <div id="authStatusMsg" style="margin-top:10px; font-size:12.5px; text-align:center; color:#fbbf24; font-weight:600;"></div>
+        </div>
+        <div id="createMessForm" class="box-panel" style="display:none;">
+            <div class="input-group">
+                <label>মেসের নাম</label>
+                <input type="text" id="newMessNameInput" placeholder="যেমন: Bachelor Brothers">
+            </div>
+            <div class="input-group">
+                <label>ইউনিক মেস কোড (ইংরেজি অক্ষর ও সংখ্যা)</label>
+                <input type="text" id="newMessIdInput" placeholder="যেমন: bachelor-brothers" autocapitalize="none" autocorrect="off">
+            </div>
+            <div class="input-group">
+                <label>ম্যানেজার PIN (৪ ডিজিট)</label>
+                <input type="text" inputmode="numeric" id="newMessPinInput" placeholder="যেমন: 1234">
+            </div>
+            <button type="button" class="btn btn-meal" id="btnCreateSubmit">নতুন মেস তৈরি ও চালু করুন</button>
+            <div id="createStatusMsg" style="margin-top:10px; font-size:12.5px; text-align:center; color:#fbbf24; font-weight:600;"></div>
+        </div>
+    </div>
+
+    <!-- স্ক্রিন ২: মূল মেস ড্যাশবোর্ড -->
+    <div id="mainAppScreen" style="display:none;">
+        <div class="header-card">
+            <div class="top-bar">
+                <span class="live-status" id="syncStatus">● লাইভ সিঙ্ক চালু</span>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                    <button type="button" class="btn-small" id="btnSwitchMess">🚪 মেস বদল</button>
+                    <button type="button" class="btn-small btn-lock" id="managerBtn">🔒 লক</button>
+                </div>
+            </div>
+            <div class="mess-title-row">
+                <h2 id="displayMessTitle" style="margin:0; font-size:18px;">Bachelor Brothers</h2>
+                <span id="displayMessCode" class="code-pill">Code: ... 📋</span>
+            </div>
+        </div>
+
+        <!-- ইন-অ্যাপ মিল রিমাইন্ডার ব্যানার -->
+        <div id="mealReminderBanner" class="reminder-banner" style="display:none;">
+            <div class="reminder-text" id="mealReminderText">⚠️ আজকের মিল এন্ট্রি এখনো দেওয়া হয়নি!</div>
+            <button type="button" class="reminder-btn" id="btnQuickGoMeal">এখনই দিন</button>
+        </div>
+
+        <!-- ট্যাব ১: মিল ও বাজার -->
+        <div id="dailyTab" class="tab-content active">
+            <div class="section-title">
+                <span>১. আজকের মিল যোগ করুন</span>
+                <input type="date" id="mealDateInput" style="width:140px; padding:5px 8px;">
+            </div>
+            <div class="box-panel">
+                <div id="dailyMealInputs"></div>
+                <button type="button" class="btn btn-meal" id="btnSaveMeals" style="margin-top:8px;">+ আজকের মিল সেভ করুন</button>
+            </div>
+
+            <div class="section-title"><span>২. দৈনিক বাজার যোগ করুন</span></div>
+            <div class="box-panel">
+                <div class="grid-2">
+                    <select id="bazarMemberSelect"></select>
+                    <input type="number" id="bazarAmountInput" placeholder="টাকা (৳)">
+                </div>
+                <div class="grid-2">
+                    <input type="date" id="bazarDateInput">
+                    <input type="text" id="bazarNoteInput" placeholder="নোট (চাল, মাছ, সবজি)">
+                </div>
+                <button type="button" class="btn btn-bazar" id="btnAddBazar">+ বাজার যোগ করুন</button>
+            </div>
+
+            <div class="section-title">
+                <span>সাম্প্রতিক লগ <small id="editHintText" style="color:#94a3b8; font-weight:normal;">(এডিট করতে লক খুলুন)</small></span>
+                <select id="logFilterMember" style="width:130px; padding:4px 8px; font-size:12px;">
+                    <option value="all">সবার লগ</option>
+                </select>
+            </div>
+            <div style="text-align:right; font-size:12px; color:#38bdf8; font-weight:700; margin-bottom:6px;" id="quickTotalBazar">মোট বাজার: 0 ৳</div>
+            <div class="list-container" id="combinedHistoryList"></div>
+        </div>
+
+        <!-- ট্যাব ২: ভাড়া ও ফিক্সড -->
+        <div id="managerTab" class="tab-content">
+            <div id="lockNotice" style="background:rgba(245,158,11,0.12); color:#fbbf24; padding:9px; border-radius:11px; font-size:12px; text-align:center; margin-bottom:10px; border:1px solid rgba(245,158,11,0.3);">
+                🔒 ভাড়া, ফিক্সড খরচ বা গত মাসের জের এডিট করতে ওপরের <strong>লক</strong> বাটনে পিন দিন।
+            </div>
+
+            <div class="info-banner">
+                💡 <strong>গত মাসের মিল জের:</strong> প্লাস (<code>+500</code>) মানে গত মাসের মিল থেকে টাকা ফেরত পাবেন (ভাড়া থেকে মাইনাস হবে), আর মাইনাস (<code>-300</code>) মানে মিলের টাকা বাকি আছে (ভাড়ার সাথে যোগ হবে)।
+            </div>
+
+            <div class="section-title"><span>১. রুমমেট, অগ্রিম ভাড়া ও গত মাসের মিল জের</span></div>
+            <div class="member-header">
+                <div style="text-align:left;">নাম</div>
+                <div>অগ্রিম ভাড়া</div>
+                <div>গতমাস জের</div>
+                <div>চলতি মিল/বাজা</div>
+                <div></div>
+            </div>
+            <div id="memberList"></div>
+            <button type="button" class="btn" id="btnAddMember" style="display:none; background:#1e293b; color:#38bdf8; border:1px solid #334155; margin-bottom:14px;">+ নতুন রুমমেট যোগ করুন</button>
+
+            <div class="section-title"><span>২. অগ্রিম ফিক্সড খরচ (সমান ভাগ)</span></div>
+            <div class="box-panel">
+                <div class="grid-2">
+                    <input type="text" id="fixedTitleInput" placeholder="খাত (খালা, ওয়াইফাই, কারেন্ট)" disabled>
+                    <input type="number" id="fixedAmountInput" placeholder="টাকা (৳)" disabled>
+                </div>
+                <button type="button" class="btn btn-fixed" id="btnAddFixed" disabled>+ ফিক্সড খরচ যোগ করুন</button>
+            </div>
+            <div class="section-title"><span>ফিক্সড তালিকা</span><span id="quickTotalFixed" style="color:#fbbf24;">মোট ফিক্সড: 0 ৳</span></div>
+            <div class="list-container" id="fixedHistoryList"></div>
+
+            <div id="managerResetArea" style="display:none; margin-top:12px;">
+                <button type="button" class="btn" id="btnBackupJson" style="background:#1e293b; color:#34d399; border:1px solid #10b981; margin-bottom:8px;">💾 JSON ডাটা ব্যাকআপ ডাউনলোড</button>
+                <button type="button" class="btn" id="btnResetMonth" style="background:rgba(239,68,68,0.2); color:#f87171; border:1px solid #ef4444;">🔄 মাস ক্লোজ ও নতুন মাস শুরু (মিল জের সমন্বয়সহ)</button>
+            </div>
+        </div>
+
+        <!-- ট্যাব ৩: খালা / বুয়া কমিউনিটি নিউজ ফিড -->
+        <div id="buaTab" class="tab-content">
+            <div class="info-banner">
+                🍳 <strong>খালা / বুয়া নেটওয়ার্ক:</strong> আপনার মেসে খালা প্রয়োজন হলে অথবা আপনার পরিচিত কোনো খালা অন্য বাসায় কাজ করতে চাইলে এখানে পোস্ট দিন—অন্য মেসের ভাইয়েরা সহজেই যোগাযোগ করতে পারবেন।
+            </div>
+
+            <div class="box-panel">
+                <div class="section-title" style="margin-top:0;"><span>+ নতুন পোস্ট দিন</span></div>
+                <div class="grid-equal">
+                    <select id="buaPostType">
+                        <option value="need">🔴 খালা / বুয়া প্রয়োজন</option>
+                        <option value="available">🟢 খালা / বুয়া ফ্রি আছেন</option>
+                    </select>
+                    <input type="text" id="buaPostArea" placeholder="এলাকা (যেমন: মিরপুর ১০, ধানমন্ডি)">
+                </div>
+                <div class="input-group" style="margin-bottom:8px;">
+                    <input type="text" id="buaPostDetails" maxlength="250" placeholder="বিস্তারিত (কয় বেলা রান্না, মেম্বার সংখ্যা, সম্ভাব্য বেতন)">
+                </div>
+                <div class="grid-equal" style="margin-bottom:10px;">
+                    <input type="text" id="buaPostAuthor" placeholder="আপনার নাম / মেসের নাম">
+                    <input type="tel" id="buaPostPhone" placeholder="মোবাইল নম্বর (017...)">
+                </div>
+                <button type="button" class="btn btn-meal" id="btnSubmitBuaPost">📢 নিউজ ফিডে পোস্ট করুন</button>
+            </div>
+
+            <div class="section-title">
+                <span>সাম্প্রতিক পোস্টসমূহ</span>
+                <button type="button" class="btn-small" id="btnRefreshFeed">🔄 রিফ্রেশ</button>
+            </div>
+            <div class="grid-equal" style="margin-bottom:10px;">
+                <input type="text" id="feedSearchArea" placeholder="🔍 এলাকা লিখে খুঁজুন...">
+                <select id="feedFilterType">
+                    <option value="all">সব পোস্ট</option>
+                    <option value="need">🔴 খালা প্রয়োজন</option>
+                    <option value="available">🟢 খালা ফ্রি আছেন</option>
+                </select>
+            </div>
+            <div id="buaFeedList"></div>
+        </div>
+
+        <!-- ট্যাব ৪: মাসিক হিসাব -->
+        <div id="reportTab" class="tab-content">
+            <div class="summary-cards">
+                <div class="card"><span>চলতি বাজার / মিল</span><strong id="summaryBazarMeal">0 ৳ / 0</strong></div>
+                <div class="card"><span>চলতি মিল রেট</span><strong style="color:#34d399;" id="mealRate">0.00 ৳</strong></div>
+                <div class="card"><span>অগ্রিম ফিক্সড মোট</span><strong id="summaryTotalFixed">0 ৳</strong></div>
+                <div class="card"><span>জনপ্রতি ফিক্সড</span><strong style="color:#fbbf24;" id="perHeadFixed">0.00 ৳</strong></div>
+            </div>
+
+            <div class="section-title" style="color:#fbbf24; margin-top:6px;">
+                <span>১. অগ্রিম ভাড়া + ফিক্সড + গত মাসের মিল সমন্বয়</span>
+            </div>
+            <div class="manager-cash-box" id="managerCashSummary"></div>
+            <div id="advanceSettlementDetails"></div>
+
+            <div class="section-title" style="color:#38bdf8; margin-top:18px;">
+                <span>২. চলতি মাসের চলমান মিল স্ট্যাটাস (পরের মাসে সমন্বয় হবে)</span>
+            </div>
+            <div id="runningMealDetails"></div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+                <button type="button" class="btn btn-pdf" id="btnDownloadPdf">📄 PDF রিপোর্ট</button>
+                <button type="button" class="btn btn-bazar" id="btnShareReport">📲 WhatsApp শেয়ার</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- মোবাইল অ্যাপ স্টাইল বটম নেভিগেশন বার -->
+<nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+        <button type="button" class="nav-item active" data-tab="dailyTab">
+            <span class="nav-icon">🍽️</span>
+            <span>মিল ও বাজার</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="managerTab">
+            <span class="nav-icon">🏠</span>
+            <span>ভাড়া/ফিক্সড</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="buaTab">
+            <span class="nav-icon">🍳</span>
+            <span>খালা/বুয়া</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="reportTab">
+            <span class="nav-icon">📊</span>
+            <span>মাসিক হিসাব</span>
+        </button>
+    </div>
+</nav>
+
+<script>
+// পুরনো ক্যাশ ও Service Worker স্বয়ংক্রিয়ভাবে পরিষ্কার করা
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
+    });
+}
+if ('caches' in window) {
+    caches.keys().then(function(names) {
+        for (var i = 0; i < names.length; i++) { caches.delete(names[i]); }
+    });
+}
+
+window.onerror = function(msg, url, line) {
+    var box = document.getElementById('globalErrorBox');
+    if (box) {
+        box.style.display = 'block';
+        box.innerText = "Error: " + msg + " (Line " + line + ")";
+    }
+};
+
+var FIREBASE_URL = "https://bachelor-brothers-80f14-default-rtdb.asia-southeast1.firebasedatabase.app";
+var currentMessId = localStorage.getItem('bb_active_mess_id') || "";
+var appData = null;
+var isManager = false;
+var lastReportText = "";
+var syncTimer = null;
+var buaPosts = [];
+var myPostedIds = [];
+try { myPostedIds = JSON.parse(localStorage.getItem('bb_my_bua_posts') || "[]"); } catch(e) { myPostedIds = []; }
+
+var todayObj = new Date();
+var todayStr = todayObj.toISOString().split('T')[0];
+var yesterdayObj = new Date(todayObj);
+yesterdayObj.setDate(todayObj.getDate() - 1);
+var yesterdayStr = yesterdayObj.toISOString().split('T')[0];
+
+document.getElementById('mealDateInput').value = todayStr;
+document.getElementById('bazarDateInput').value = todayStr;
+
+function cleanId(s) {
+    return String(s || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, function(m) {
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m];
+    });
+}
+
+document.getElementById('btnTabJoin').addEventListener('click', function() {
+    this.classList.add('active');
+    document.getElementById('btnTabCreate').classList.remove('active');
+    document.getElementById('joinMessForm').style.display = 'block';
+    document.getElementById('createMessForm').style.display = 'none';
+});
+
+document.getElementById('btnTabCreate').addEventListener('click', function() {
+    this.classList.add('active');
+    document.getElementById('btnTabJoin').classList.remove('active');
+    document.getElementById('createMessForm').style.display = 'block';
+    document.getElementById('joinMessForm').style.display = 'none';
+});
+
+function handleJoinMess() {
+    var rawVal = document.getElementById('joinMessIdInput').value;
+    var id = cleanId(rawVal);
+    var statusMsg = document.getElementById('authStatusMsg');
+    var btn = document.getElementById('btnJoinSubmit');
+
+    if (!id) {
+        statusMsg.innerText = "⚠️ ইংরেজিতে সঠিক মেস কোড লিখুন!";
+        return;
+    }
+    btn.innerText = "যাচাই হচ্ছে...";
+    statusMsg.innerText = "সার্ভারের সাথে সংযোগ হচ্ছে...";
+
+    fetch(FIREBASE_URL + "/messes/" + id + ".json?t=" + Date.now())
+        .then(function(res) {
+            if (!res.ok) throw new Error("সার্ভার ব্লক করেছে (HTTP " + res.status + ")।");
+            return res.json();
+        })
+        .then(function(data) {
+            btn.innerText = "মেসে প্রবেশ করুন";
+            if (!data) {
+                statusMsg.innerText = '❌ "' + id + '" কোডে কোনো মেস পাওয়া যায়নি!';
+                return;
+            }
+            statusMsg.innerText = "";
+            currentMessId = id;
+            localStorage.setItem('bb_active_mess_id', id);
+            startDashboard(data);
+        })
+        .catch(function(e) {
+            btn.innerText = "মেসে প্রবেশ করুন";
+            statusMsg.innerText = "❌ সমস্যা হয়েছে: " + e.message;
+        });
+}
+
+document.getElementById('btnJoinSubmit').addEventListener('click', handleJoinMess);
+document.getElementById('joinMessIdInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') handleJoinMess();
+});
+
+function handleCreateMess() {
+    var name = document.getElementById('newMessNameInput').value.trim();
+    var id = cleanId(document.getElementById('newMessIdInput').value);
+    var pin = document.getElementById('newMessPinInput').value.trim();
+    var statusMsg = document.getElementById('createStatusMsg');
+    var btn = document.getElementById('btnCreateSubmit');
+
+    if (!name || !id || !pin) {
+        statusMsg.innerText = "⚠️ মেসের নাম, ইংরেজি কোড এবং PIN সবগুলো লিখুন!";
+        return;
+    }
+    btn.innerText = "তৈরি হচ্ছে...";
+    statusMsg.innerText = "নতুন মেস তৈরি হচ্ছে...";
+
+    fetch(FIREBASE_URL + "/messes/" + id + ".json?t=" + Date.now())
+        .then(function(res) {
+            if (!res.ok) throw new Error("Firebase রিড ব্লক করেছে (Status " + res.status + ")");
+            return res.json();
+        })
+        .then(function(existing) {
+            if (existing) {
+                btn.innerText = "নতুন মেস তৈরি ও চালু করুন";
+                statusMsg.innerText = "⚠️ এই মেস কোডটি আগে থেকেই আছে! অন্য কোড দিন।";
+                return null;
+            }
+            var payload = {
+                messName: name,
+                managerPin: pin,
+                members: [
+                    { id: 1, name: "Member 1", rent: 0, prevBalance: 0 },
+                    { id: 2, name: "Member 2", rent: 0, prevBalance: 0 }
+                ],
+                bazarLogs: [], mealLogs: [], fixedCosts: []
+            };
+            return fetch(FIREBASE_URL + "/messes/" + id + ".json", {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(function(putRes) {
+                if (!putRes.ok) throw new Error("Firebase সেভ ব্লক করেছে (Status " + putRes.status + ")");
+                return payload;
+            });
+        })
+        .then(function(createdPayload) {
+            if (!createdPayload) return;
+            btn.innerText = "নতুন মেস তৈরি ও চালু করুন";
+            statusMsg.innerText = "";
+            currentMessId = id;
+            isManager = true;
+            localStorage.setItem('bb_active_mess_id', id);
+            startDashboard(createdPayload);
+        })
+        .catch(function(e) {
+            btn.innerText = "নতুন মেস তৈরি ও চালু করুন";
+            statusMsg.innerText = "❌ সমস্যা হয়েছে: " + e.message;
+        });
+}
+
+document.getElementById('btnCreateSubmit').addEventListener('click', handleCreateMess);
+
+function startDashboard(data) {
+    document.getElementById('messAuthScreen').style.display = 'none';
+    document.getElementById('mainAppScreen').style.display = 'block';
+    document.getElementById('bottomNav').style.display = 'flex';
+    document.getElementById('displayMessCode').innerText = "Code: " + currentMessId + " 📋";
+    if (data) applyData(data);
+    syncCloud();
+    loadBuaFeed();
+    if (syncTimer) clearInterval(syncTimer);
+    syncTimer = setInterval(function() {
+        if (document.activeElement && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+            syncCloud();
+        }
+    }, 6000);
+}
+
+function applyData(data) {
+    appData = {
+        messName: data.messName || currentMessId,
+        managerPin: String(data.managerPin || "1234"),
+        members: (data.members || [{ id: 1, name: "Member 1", rent: 0, prevBalance: 0 }]).map(function(m) {
+            return {
+                id: m.id,
+                name: m.name,
+                rent: Number(m.rent) || 0,
+                prevBalance: Number(m.prevBalance) || 0
+            };
+        }),
+        bazarLogs: data.bazarLogs ? Object.values(data.bazarLogs) : [],
+        mealLogs: data.mealLogs ? Object.values(data.mealLogs) : [],
+        fixedCosts: data.fixedCosts ? Object.values(data.fixedCosts) : []
+    };
+    document.getElementById('displayMessTitle').innerText = appData.messName;
+    localStorage.setItem('bb_cache_' + currentMessId, JSON.stringify(appData));
+    checkMealReminder();
+    renderAll();
+}
+
+function syncCloud() {
+    if (!currentMessId) return;
+    var st = document.getElementById('syncStatus');
+    fetch(FIREBASE_URL + "/messes/" + currentMessId + ".json?t=" + Date.now())
+        .then(function(res) {
+            if (!res.ok) throw new Error();
+            return res.json();
+        })
+        .then(function(data) {
+            if (data) applyData(data);
+            st.innerText = "● লাইভ সিঙ্ক চালু";
+            st.classList.remove("offline");
+        })
+        .catch(function() {
+            st.innerText = "● অফলাইন মোড";
+            st.classList.add("offline");
+        });
+}
+
+function saveCloud() {
+    localStorage.setItem('bb_cache_' + currentMessId, JSON.stringify(appData));
+    checkMealReminder();
+    renderAll();
+    fetch(FIREBASE_URL + "/messes/" + currentMessId + ".json", {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(appData)
+    });
+}
+
+function checkMealReminder() {
+    if (!appData) return;
+    var hasTodayMeal = appData.mealLogs.some(function(x) { return x.date === todayStr; });
+    var hasYesterdayMeal = appData.mealLogs.some(function(x) { return x.date === yesterdayStr; });
+    var banner = document.getElementById('mealReminderBanner');
+    var textEl = document.getElementById('mealReminderText');
+
+    if (!hasTodayMeal) {
+        banner.style.display = 'flex';
+        textEl.innerHTML = !hasYesterdayMeal && appData.mealLogs.length > 0
+            ? '⚠️ <b>গতকাল ও আজকের</b> মিল এন্ট্রি এখনো দেওয়া হয়নি!'
+            : '⚠️ <b>আজকের (' + todayStr + ')</b> মিল এন্ট্রি এখনো দেওয়া হয়নি!';
+    } else {
+        banner.style.display = 'none';
+    }
+}
+
+document.getElementById('btnQuickGoMeal').addEventListener('click', function() {
+    switchTab('dailyTab');
+    document.getElementById('dailyMealInputs').scrollIntoView({ behavior: 'smooth' });
+});
+
+function switchTab(tabId) {
+    document.querySelectorAll('.nav-item').forEach(function(b) {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.tab-content').forEach(function(c) {
+        c.classList.toggle('active', c.id === tabId);
+    });
+    if (tabId === 'reportTab') calcReport();
+    if (tabId === 'buaTab') loadBuaFeed();
+}
+
+document.querySelectorAll('.nav-item').forEach(function(btn) {
+    btn.addEventListener('click', function() { switchTab(this.dataset.tab); });
+});
+
+document.getElementById('btnSwitchMess').addEventListener('click', function() {
+    if (confirm("অন্য মেসে যেতে চান?")) {
+        localStorage.removeItem('bb_active_mess_id');
+        currentMessId = "";
+        isManager = false;
+        clearInterval(syncTimer);
+        document.getElementById('mainAppScreen').style.display = 'none';
+        document.getElementById('bottomNav').style.display = 'none';
+        document.getElementById('messAuthScreen').style.display = 'block';
+    }
+});
+
+document.getElementById('displayMessCode').addEventListener('click', function() {
+    if (navigator.clipboard) navigator.clipboard.writeText(currentMessId);
+    alert("মেস কোড কপি হয়েছে: " + currentMessId);
+});
+
+document.getElementById('managerBtn').addEventListener('click', function() {
+    if (isManager) {
+        isManager = false;
+    } else {
+        var pin = prompt("ম্যানেজার PIN দিন:");
+        if (pin === appData.managerPin) isManager = true;
+        else if (pin !== null) alert("ভুল PIN!");
+    }
+    renderAll();
+});
+
+document.getElementById('logFilterMember').addEventListener('change', renderAll);
+
+function getMeal(id) {
+    return appData.mealLogs.filter(function(x) { return x.memberId === id; }).reduce(function(s, x) { return s + Number(x.count); }, 0);
+}
+function getBazar(id) {
+    return appData.bazarLogs.filter(function(x) { return x.memberId === id; }).reduce(function(s, x) { return s + Number(x.amount); }, 0);
+}
+
+window.editBazar = function(id) {
+    if (!isManager) return;
+    var item = appData.bazarLogs.find(function(x) { return x.id === id; });
+    if (!item) return;
+    var newAmt = prompt("নতুন বাজারের টাকা (৳) লিখুন:", item.amount);
+    if (newAmt === null) return;
+    var parsedAmt = parseFloat(newAmt);
+    if (isNaN(parsedAmt) || parsedAmt <= 0) return alert("সঠিক টাকা লিখুন!");
+    var newNote = prompt("নোট পরিবর্তন করতে চাইলে লিখুন:", item.note || "");
+    item.amount = parsedAmt;
+    if (newNote !== null) item.note = newNote.trim();
+    saveCloud();
+};
+
+window.delBazar = function(id) {
+    if (!isManager) return;
+    if (confirm("এই বাজার এন্ট্রিটি ডিলিট করতে চান?")) {
+        appData.bazarLogs = appData.bazarLogs.filter(function(x) { return x.id !== id; });
+        saveCloud();
+    }
+};
+
+window.editMeal = function(id) {
+    if (!isManager) return;
+    var item = appData.mealLogs.find(function(x) { return x.id === id; });
+    if (!item) return;
+    var newCount = prompt("সঠিক মিল সংখ্যা লিখুন (যেমন: 1, 1.5, 2):", item.count);
+    if (newCount === null) return;
+    var parsedCount = parseFloat(newCount);
+    if (isNaN(parsedCount) || parsedCount <= 0) return alert("সঠিক মিল সংখ্যা লিখুন!");
+    item.count = parsedCount;
+    saveCloud();
+};
+
+window.delMeal = function(id) {
+    if (!isManager) return;
+    if (confirm("এই মিল এন্ট্রিটি ডিলিট করতে চান?")) {
+        appData.mealLogs = appData.mealLogs.filter(function(x) { return x.id !== id; });
+        saveCloud();
+    }
+};
+
+window.editFixed = function(id) {
+    if (!isManager) return;
+    var item = appData.fixedCosts.find(function(x) { return x.id === id; });
+    if (!item) return;
+    var newTitle = prompt("খরচের খাতের নাম:", item.title);
+    if (newTitle === null || !newTitle.trim()) return;
+    var newAmt = prompt("সঠিক টাকা (৳) লিখুন:", item.amount);
+    if (newAmt === null) return;
+    var parsedAmt = parseFloat(newAmt);
+    if (isNaN(parsedAmt) || parsedAmt <= 0) return alert("সঠিক টাকা লিখুন!");
+    item.title = newTitle.trim();
+    item.amount = parsedAmt;
+    saveCloud();
+};
+
+window.delFixed = function(id) {
+    if (!isManager) return;
+    if (confirm("এই ফিক্সড খরচটি ডিলিট করতে চান?")) {
+        appData.fixedCosts = appData.fixedCosts.filter(function(x) { return x.id !== id; });
+        saveCloud();
+    }
+};
+
+function renderAll() {
+    if (!appData) return;
+    var mBtn = document.getElementById('managerBtn');
+    mBtn.innerText = isManager ? "🔓 আনলকড" : "🔒 লক";
+    mBtn.classList.toggle('unlocked', isManager);
+    document.getElementById('lockNotice').style.display = isManager ? 'none' : 'block';
+    document.getElementById('editHintText').innerText = isManager ? "(✏️ চেপে এডিট করুন)" : "(এডিট করতে লক খুলুন)";
+    document.getElementById('btnAddMember').style.display = isManager ? 'block' : 'none';
+    document.getElementById('managerResetArea').style.display = isManager ? 'block' : 'none';
+    document.getElementById('fixedTitleInput').disabled = !isManager;
+    document.getElementById('fixedAmountInput').disabled = !isManager;
+    document.getElementById('btnAddFixed').disabled = !isManager;
+
+    document.getElementById('dailyMealInputs').innerHTML = appData.members.map(function(m) {
+        return '<div class="quick-meal-row"><span>' + escapeHtml(m.name) + '</span><input type="number" step="0.5" class="m-inp" data-id="' + m.id + '" placeholder="0"><span style="color:#34d399;font-size:12px;text-align:right;font-weight:600;">মোট: ' + getMeal(m.id) + '</span></div>';
+    }).join('');
+
+    var sel = document.getElementById('bazarMemberSelect');
+    var prev = sel.value;
+    sel.innerHTML = appData.members.map(function(m) { return '<option value="' + m.id + '">' + escapeHtml(m.name) + '</option>'; }).join('');
+    if (prev) sel.value = prev;
+
+    var filterSel = document.getElementById('logFilterMember');
+    var prevFilter = filterSel.value;
+    filterSel.innerHTML = '<option value="all">সবার লগ</option>' + appData.members.map(function(m) { return '<option value="' + m.id + '">' + escapeHtml(m.name) + '</option>'; }).join('');
+    if (prevFilter) filterSel.value = prevFilter;
+    var activeFilter = filterSel.value;
+
+    var filteredBazar = activeFilter === 'all' ? appData.bazarLogs : appData.bazarLogs.filter(function(x) { return String(x.memberId) === activeFilter; });
+    var filteredMeal = activeFilter === 'all' ? appData.mealLogs : appData.mealLogs.filter(function(x) { return String(x.memberId) === activeFilter; });
+
+    var totB = filteredBazar.reduce(function(s, x) { return s + Number(x.amount); }, 0);
+    document.getElementById('quickTotalBazar').innerText = (activeFilter === 'all' ? 'মোট বাজার' : 'তার বাজার') + ': ' + totB + ' ৳';
+
+    var historyHTML =
+        filteredBazar.slice(0, 25).map(function(l) {
+            var m = appData.members.find(function(x) { return x.id === l.memberId; });
+            var actions = isManager ? '<button type="button" class="btn-icon-edit" onclick="editBazar(' + l.id + ')">✏️</button><button type="button" class="btn-icon-del" onclick="delBazar(' + l.id + ')">&times;</button>' : '';
+            return '<div class="list-item"><div>🛒 <b>' + (m ? escapeHtml(m.name) : '') + '</b> <span style="color:#94a3b8;">(' + l.date + (l.note ? ' • ' + escapeHtml(l.note) : '') + ')</span></div><div class="action-btns"><b style="color:#38bdf8;">' + l.amount + ' ৳</b>' + actions + '</div></div>';
+        }).join('') +
+        filteredMeal.slice(0, 25).map(function(l) {
+            var m = appData.members.find(function(x) { return x.id === l.memberId; });
+            var actions = isManager ? '<button type="button" class="btn-icon-edit" onclick="editMeal(' + l.id + ')">✏️</button><button type="button" class="btn-icon-del" onclick="delMeal(' + l.id + ')">&times;</button>' : '';
+            return '<div class="list-item"><div>🍽️ <b>' + (m ? escapeHtml(m.name) : '') + '</b> <span style="color:#94a3b8;">(' + l.date + ')</span></div><div class="action-btns"><b style="color:#34d399;">+' + l.count + ' মিল</b>' + actions + '</div></div>';
+        }).join('');
+
+    document.getElementById('combinedHistoryList').innerHTML = historyHTML || '<div style="padding:14px;text-align:center;color:#64748b;font-size:12px;">কোনো লগ পাওয়া যায়নি</div>';
+
+    document.getElementById('memberList').innerHTML = appData.members.map(function(m, i) {
+        return '<div class="member-row">' +
+            '<input type="text" value="' + escapeHtml(m.name) + '" ' + (isManager ? '' : 'disabled') + ' onchange="updMem(' + i + ',\'name\',this.value)">' +
+            '<input type="number" value="' + (m.rent || 0) + '" ' + (isManager ? '' : 'disabled') + ' onchange="updMem(' + i + ',\'rent\',Number(this.value)||0)">' +
+            '<input type="number" value="' + (m.prevBalance || 0) + '" ' + (isManager ? '' : 'disabled') + ' onchange="updMem(' + i + ',\'prevBalance\',Number(this.value)||0)">' +
+            '<div class="stat-pill">' + getBazar(m.id) + '৳<br><span style="color:#34d399;">' + getMeal(m.id) + ' মিল</span></div>' +
+            (isManager ? '<button type="button" class="btn-remove" onclick="delMem(' + i + ')">&times;</button>' : '<div></div>') +
+        '</div>';
+    }).join('');
+
+    var totF = appData.fixedCosts.reduce(function(s, x) { return s + Number(x.amount); }, 0);
+    document.getElementById('quickTotalFixed').innerText = 'মোট ফিক্সড: ' + totF + ' ৳';
+    document.getElementById('fixedHistoryList').innerHTML = appData.fixedCosts.map(function(f) {
+        var actions = isManager ? '<button type="button" class="btn-icon-edit" onclick="editFixed(' + f.id + ')">✏️</button><button type="button" class="btn-icon-del" onclick="delFixed(' + f.id + ')">&times;</button>' : '';
+        return '<div class="list-item"><span>' + escapeHtml(f.title) + '</span><div class="action-btns"><b style="color:#fbbf24;">' + f.amount + ' ৳</b>' + actions + '</div></div>';
+    }).join('') || '<div style="padding:12px;text-align:center;color:#64748b;font-size:12px;">কোনো ফিক্সড বিল নেই</div>';
+
+    calcReport();
+}
+
+window.updMem = function(i, k, v) { if (isManager) { appData.members[i][k] = v; saveCloud(); } };
+window.delMem = function(i) { if (isManager && appData.members.length > 1 && confirm("বাদ দেবেন?")) { appData.members.splice(i, 1); saveCloud(); } };
+
+document.getElementById('btnSaveMeals').addEventListener('click', function() {
+    var d = document.getElementById('mealDateInput').value || todayStr;
+    var ok = false;
+    document.querySelectorAll('.m-inp').forEach(function(inp) {
+        var v = parseFloat(inp.value);
+        if (v > 0) {
+            appData.mealLogs.unshift({ id: Date.now() + Math.random(), memberId: Number(inp.dataset.id), count: v, date: d });
+            inp.value = "";
+            ok = true;
+        }
+    });
+    if (!ok) return alert("মিল সংখ্যা লিখুন!");
+    saveCloud();
+});
+
+document.getElementById('btnAddBazar').addEventListener('click', function() {
+    var amt = parseFloat(document.getElementById('bazarAmountInput').value);
+    if (!amt || amt <= 0) return alert("সঠিক টাকা লিখুন!");
+    appData.bazarLogs.unshift({
+        id: Date.now(),
+        memberId: Number(document.getElementById('bazarMemberSelect').value),
+        amount: amt,
+        date: document.getElementById('bazarDateInput').value || todayStr,
+        note: document.getElementById('bazarNoteInput').value.trim()
+    });
+    document.getElementById('bazarAmountInput').value = "";
+    document.getElementById('bazarNoteInput').value = "";
+    saveCloud();
+});
+
+document.getElementById('btnAddMember').addEventListener('click', function() {
+    if (isManager) {
+        appData.members.push({ id: Date.now(), name: "Member " + (appData.members.length + 1), rent: 0, prevBalance: 0 });
+        saveCloud();
+    }
+});
+
+document.getElementById('btnAddFixed').addEventListener('click', function() {
+    var t = document.getElementById('fixedTitleInput').value.trim();
+    var a = parseFloat(document.getElementById('fixedAmountInput').value);
+    if (!t || !a) return alert("খাত ও টাকা লিখুন!");
+    appData.fixedCosts.push({ id: Date.now(), title: t, amount: a });
+    document.getElementById('fixedTitleInput').value = "";
+    document.getElementById('fixedAmountInput').value = "";
+    saveCloud();
+});
+
+document.getElementById('btnBackupJson').addEventListener('click', function() {
+    var blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = currentMessId + "_backup_" + todayStr + ".json";
+    a.click();
+});
+
+document.getElementById('btnResetMonth').addEventListener('click', function() {
+    if (!isManager) return;
+    var tb = 0, tm = 0;
+    appData.members.forEach(function(m) { tb += getBazar(m.id); tm += getMeal(m.id); });
+    var rate = tm > 0 ? tb / tm : 0;
+
+    var carryForward = confirm(
+        "মাস ক্লোজ করে নতুন মাস শুরু করতে চান?\n\n" +
+        "✅ [OK] চাপলে: এই মাসের মিল-বাজারের লাভ/ক্ষতি অটোমেটিক সবার 'গত মাসের মিল জের' ঘরে চলে যাবে এবং মিল-বাজার ০ থেকে শুরু হবে।\n" +
+        "❌ [Cancel] চাপলে: কিছুই পরিবর্তন হবে না।"
+    );
+    if (!carryForward) return;
+
+    appData.members.forEach(function(m) {
+        var mealBalance = getBazar(m.id) - (getMeal(m.id) * rate);
+        m.prevBalance = Math.round(mealBalance);
+    });
+    appData.bazarLogs = [];
+    appData.mealLogs = [];
+    saveCloud();
+    alert("সফল! এই মাসের মিল জের সবার 'গতমাস জের' ঘরে যোগ হয়েছে।");
+});
+
+// ================= খালা / বুয়া কমিউনিটি নিউজ ফিড =================
+function loadBuaFeed() {
+    var listEl = document.getElementById('buaFeedList');
+    if (!listEl) return;
+    listEl.innerHTML = '<div style="text-align:center; padding:16px; color:#94a3b8; font-size:12px;">পোস্ট লোড হচ্ছে...</div>';
+    fetch(FIREBASE_URL + '/buaFeed.json?orderBy="$key"&limitToLast=35')
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            buaPosts = data ? Object.entries(data).map(function(entry) { return Object.assign({ key: entry[0] }, entry[1]); }).reverse() : [];
+            renderBuaFeed();
+        })
+        .catch(function() {
+            listEl.innerHTML = '<div style="text-align:center; padding:16px; color:#f87171; font-size:12px;">ফিড লোড করা যায়নি। ইন্টারনেট বা Firebase Rules চেক করুন।</div>';
+        });
+}
+
+function renderBuaFeed() {
+    var listEl = document.getElementById('buaFeedList');
+    var areaQuery = document.getElementById('feedSearchArea').value.trim().toLowerCase();
+    var typeFilter = document.getElementById('feedFilterType').value;
+
+    var filtered = buaPosts.filter(function(p) {
+        var matchArea = !areaQuery || (p.area && p.area.toLowerCase().includes(areaQuery));
+        var matchType = typeFilter === 'all' || p.type === typeFilter;
+        return matchArea && matchType;
+    });
+
+    if (!filtered.length) {
+        listEl.innerHTML = '<div style="text-align:center; padding:20px; color:#64748b; font-size:12.5px; background:#0f172a; border-radius:14px; border:1px solid #1e293b;">এই এলাকায় কোনো পোস্ট পাওয়া যায়নি। আপনিই প্রথম পোস্ট দিন!</div>';
+        return;
+    }
+
+    listEl.innerHTML = filtered.map(function(p) {
+        var isSolved = p.status === 'solved';
+        var isMine = myPostedIds.includes(p.key);
+        var badge = isSolved
+            ? '<span class="badge-solved">✅ সমাধান হয়েছে (Solved)</span>'
+            : (p.type === 'available'
+                ? '<span class="badge-avail">🟢 খালা / বুয়া ফ্রি আছেন</span>'
+                : '<span class="badge-need">🔴 খালা / বুয়া প্রয়োজন</span>');
+
+        var cleanPhone = String(p.phone || '').replace(/[^0-9+]/g, '');
+        var waPhone = cleanPhone.startsWith('01') ? '88' + cleanPhone : cleanPhone;
+        var waMsg = encodeURIComponent('আসসালামু আলাইকুম, Bachelor Brothers অ্যাপে "' + p.area + '" এলাকার খালা/বুয়া সংক্রান্ত পোস্টটি দেখে যোগাযোগ করছি।');
+
+        return '<div class="feed-card ' + (isSolved ? 'solved' : '') + '">' +
+            '<div class="feed-top">' + badge + '<span style="font-size:11px; color:#94a3b8;">' + escapeHtml(p.dateStr || '') + '</span></div>' +
+            '<div class="feed-area">📍 এলাকা: ' + escapeHtml(p.area) + '</div>' +
+            '<div class="feed-desc">' + escapeHtml(p.details) + '</div>' +
+            '<div class="feed-meta">পোস্টদাতা: <b>' + escapeHtml(p.author || 'মেস মেম্বার') + '</b></div>' +
+            (!isSolved ? '<div class="feed-actions">' +
+                '<a href="tel:' + cleanPhone + '" class="btn-call">📞 কল করুন</a>' +
+                '<a href="https://wa.me/' + waPhone + '?text=' + waMsg + '" target="_blank" class="btn-wa">💬 WhatsApp</a>' +
+                (isMine ? '<button type="button" class="btn-solve" onclick="markPostSolved(\'' + p.key + '\')">✅ Solved</button>' : '') +
+            '</div>' : '') +
+        '</div>';
+    }).join('');
+}
+
+document.getElementById('btnSubmitBuaPost').addEventListener('click', function() {
+    var type = document.getElementById('buaPostType').value;
+    var area = document.getElementById('buaPostArea').value.trim();
+    var details = document.getElementById('buaPostDetails').value.trim();
+    var author = document.getElementById('buaPostAuthor').value.trim() || (appData ? appData.messName : 'মেস মেম্বার');
+    var phone = document.getElementById('buaPostPhone').value.trim();
+    var btn = this;
+
+    if (!area || !details || !phone) return alert("এলাকা, বিস্তারিত তথ্য এবং মোবাইল নম্বর অবশ্যই লিখুন!");
+
+    btn.innerText = "পোস্ট হচ্ছে...";
+    var postId = "post_" + Date.now();
+    var payload = {
+        type: type, area: area, details: details, author: author, phone: phone,
+        status: "open", dateStr: todayStr, timestamp: Date.now()
+    };
+    fetch(FIREBASE_URL + "/buaFeed/" + postId + ".json", {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    }).then(function(res) {
+        btn.innerText = "📢 নিউজ ফিডে পোস্ট করুন";
+        if (!res.ok) throw new Error("পোস্ট সেভ হয়নি (Firebase Rules চেক করুন)");
+        myPostedIds.push(postId);
+        localStorage.setItem('bb_my_bua_posts', JSON.stringify(myPostedIds));
+        document.getElementById('buaPostArea').value = "";
+        document.getElementById('buaPostDetails').value = "";
+        alert("আপনার পোস্টটি নিউজ ফিডে প্রকাশিত হয়েছে!");
+        loadBuaFeed();
+    }).catch(function(e) {
+        btn.innerText = "📢 নিউজ ফিডে পোস্ট করুন";
+        alert("সমস্যা হয়েছে: " + e.message);
+    });
+});
+
+window.markPostSolved = function(postId) {
+    if (!confirm("খালা/বুয়া পাওয়া গেছে? পোস্টটি Solved হিসেবে মার্ক করবেন?")) return;
+    fetch(FIREBASE_URL + "/buaFeed/" + postId + "/status.json", {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify("solved")
+    }).then(function() {
+        loadBuaFeed();
+    }).catch(function() {
+        alert("আপডেট করা যায়নি!");
+    });
+};
+
+document.getElementById('btnRefreshFeed').addEventListener('click', loadBuaFeed);
+document.getElementById('feedSearchArea').addEventListener('input', renderBuaFeed);
+document.getElementById('feedFilterType').addEventListener('change', renderBuaFeed);
+
+// ================= রিপোর্ট ও সরাসরি PDF ডাউনলোড =================
+function calcReport() {
+    if (!appData) return;
+    var tb = 0, tm = 0, totalRent = 0;
+    appData.members.forEach(function(m) {
+        tb += getBazar(m.id);
+        tm += getMeal(m.id);
+        totalRent += (Number(m.rent) || 0);
+    });
+    var tf = appData.fixedCosts.reduce(function(s, x) { return s + Number(x.amount); }, 0);
+    var rate = tm > 0 ? tb / tm : 0;
+    var perF = tf / appData.members.length;
+
+    document.getElementById('summaryBazarMeal').innerText = tb.toFixed(0) + ' ৳ / ' + tm;
+    document.getElementById('mealRate').innerText = rate.toFixed(2) + ' ৳';
+    document.getElementById('summaryTotalFixed').innerText = tf.toFixed(0) + ' ৳';
+    document.getElementById('perHeadFixed').innerText = perF.toFixed(2) + ' ৳';
+
+    var totalCollectFromMembers = 0;
+    var totalRefundToMembers = 0;
+
+    var lines = [
+        '🏠 *' + appData.messName + ' - অগ্রিম ভাড়া ও মিল সমন্বয়*',
+        'জনপ্রতি ফিক্সড: ' + perF.toFixed(0) + ' ৳',
+        '------------------------'
+    ];
+
+    document.getElementById('advanceSettlementDetails').innerHTML = appData.members.map(function(m) {
+        var rent = Number(m.rent) || 0;
+        var prevBal = Number(m.prevBalance) || 0;
+        var base = rent + perF;
+        var payNow = base - prevBal;
+
+        if (payNow > 0) totalCollectFromMembers += payNow;
+        else totalRefundToMembers += Math.abs(payNow);
+
+        var prevTag = prevBal > 0 ? 'গতমাসের মিল ফেরত (-' + prevBal + '৳)' : (prevBal < 0 ? 'গতমাসের মিল বাকি (+' + Math.abs(prevBal) + '৳)' : 'গতমাসের জের 0৳');
+        var txt = payNow >= 0 ? 'ম্যানেজারকে দেবে: ' + payNow.toFixed(0) + ' ৳' : 'ম্যানেজার থেকে পাবে: ' + Math.abs(payNow).toFixed(0) + ' ৳';
+        lines.push(m.name + ': ' + txt + ' (' + prevTag + ')');
+
+        return '<div class="result-item ' + (payNow < 0 ? 'get' : '') + '">' +
+            '<div><b style="font-size:14px;">' + escapeHtml(m.name) + '</b><br><small style="color:#94a3b8;">অগ্রিম ভাড়া: ' + rent + '৳ + ফিক্সড: ' + perF.toFixed(0) + '৳ = ' + base.toFixed(0) + '৳</small></div>' +
+            '<div style="text-align:right;"><b style="color:' + (payNow < 0 ? '#34d399' : '#fbbf24') + '; font-size:14px;">' + txt + '</b><span class="sub-tag">' + prevTag + '</span></div>' +
+        '</div>';
+    }).join('');
+
+    var netCashWithManager = totalCollectFromMembers - totalRefundToMembers;
+    document.getElementById('managerCashSummary').innerHTML =
+        '<span>📥 ম্যানেজার তুলবেন: <b>' + totalCollectFromMembers.toFixed(0) + ' ৳</b></span>' +
+        '<span>📤 ফেরত দেবেন: <b>' + totalRefundToMembers.toFixed(0) + ' ৳</b></span>' +
+        '<span>🏦 ভাড়া+ফিক্সড বিল: <b>' + (totalRent + tf).toFixed(0) + ' ৳</b> (হাতে থাকবে: ' + netCashWithManager.toFixed(0) + ' ৳)</span>';
+
+    lines.push('------------------------', '📊 *চলতি মাসের চলমান মিল (মিল রেট: ' + rate.toFixed(2) + ' ৳)*');
+    document.getElementById('runningMealDetails').innerHTML = appData.members.map(function(m) {
+        var bazar = getBazar(m.id);
+        var meal = getMeal(m.id);
+        var mealCost = meal * rate;
+        var currentDiff = bazar - mealCost;
+        var diffTxt = currentDiff >= 0 ? 'পাবে: +' + currentDiff.toFixed(0) + ' ৳' : 'দেবে: ' + currentDiff.toFixed(0) + ' ৳';
+        lines.push(m.name + ': বাজার ' + bazar + '৳, মিল ' + meal + ' (' + diffTxt + ')');
+
+        return '<div class="result-item running">' +
+            '<div><b>' + escapeHtml(m.name) + '</b><br><small style="color:#94a3b8;">বাজার জমা: ' + bazar + '৳ | মিল(' + meal + '): ' + mealCost.toFixed(0) + '৳</small></div>' +
+            '<div style="text-align:right;"><b style="color:' + (currentDiff >= 0 ? '#34d399' : '#f87171') + '; font-size:13px;">' + diffTxt + '</b><span class="sub-tag">পরের মাসের সাথে সমন্বয়</span></div>' +
+        '</div>';
+    }).join('');
+
+    lastReportText = lines.join("\n");
+}
+
+document.getElementById('btnDownloadPdf').addEventListener('click', function() {
+    if (!appData) return;
+    var tb = 0, tm = 0;
+    appData.members.forEach(function(m) { tb += getBazar(m.id); tm += getMeal(m.id); });
+    var tf = appData.fixedCosts.reduce(function(s, x) { return s + Number(x.amount); }, 0);
+    var rate = tm > 0 ? tb / tm : 0;
+    var perF = tf / appData.members.length;
+
+    var rowsHtml = appData.members.map(function(m) {
+        var rent = Number(m.rent) || 0;
+        var prevBal = Number(m.prevBalance) || 0;
+        var advPay = (rent + perF) - prevBal;
+        var bazar = getBazar(m.id);
+        var meal = getMeal(m.id);
+        var mealCost = meal * rate;
+        var mealDiff = bazar - mealCost;
+
+        return '<tr>' +
+            '<td><b>' + escapeHtml(m.name) + '</b></td>' +
+            '<td>' + rent + ' ৳</td>' +
+            '<td>' + perF.toFixed(0) + ' ৳</td>' +
+            '<td>' + (prevBal >= 0 ? '+' + prevBal : prevBal) + ' ৳</td>' +
+            '<td><b>' + (advPay >= 0 ? 'দেবে ' + advPay.toFixed(0) : 'পাবে ' + Math.abs(advPay).toFixed(0)) + ' ৳</b></td>' +
+            '<td>' + meal + '</td>' +
+            '<td>' + bazar + ' ৳</td>' +
+            '<td style="color:' + (mealDiff >= 0 ? '#059669' : '#dc2626') + '; font-weight:bold;">' + (mealDiff >= 0 ? '+' + mealDiff.toFixed(0) : mealDiff.toFixed(0)) + ' ৳</td>' +
+        '</tr>';
+    }).join('');
+
+    var bazarRows = appData.bazarLogs.slice(0, 40).map(function(b) {
+        var m = appData.members.find(function(x) { return x.id === b.memberId; });
+        return '<tr><td>' + b.date + '</td><td>' + (m ? escapeHtml(m.name) : '') + '</td><td>' + escapeHtml(b.note || '-') + '</td><td>' + b.amount + ' ৳</td></tr>';
+    }).join('');
+
+    var printWin = window.open('', '_blank');
+    if (!printWin) return alert("পপ-আপ ব্লক করা আছে! ব্রাউজারে Allow Pop-ups দিন।");
+
+    var htmlDoc = '<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>' + escapeHtml(appData.messName) + ' - রিপোর্ট</title>' +
+        '<style>body{font-family:Segoe UI,Arial,sans-serif;padding:20px;color:#1e293b}.header{text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:16px}.stats{display:flex;justify-content:space-between;background:#f1f5f9;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13px}table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:12px}th,td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center}th{background:#0f172a;color:#fff}td:first-child,th:first-child{text-align:left}@media print{.no-print{display:none}}</style></head><body>' +
+        '<div class="no-print" style="text-align:right;margin-bottom:10px;"><button onclick="window.print()" style="padding:8px 16px;background:#2563eb;color:white;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">🖨️ Save as PDF / Print</button></div>' +
+        '<div class="header"><h1>🏠 ' + escapeHtml(appData.messName) + '</h1><p>মাসিক মেস হিসাব রিপোর্ট • তারিখ: ' + todayStr + ' • কোড: ' + currentMessId + '</p></div>' +
+        '<div class="stats"><div>মোট বাজার: <b>' + tb.toFixed(0) + ' ৳</b></div><div>মোট মিল: <b>' + tm + '</b></div><div>মিল রেট: <b>' + rate.toFixed(2) + ' ৳</b></div><div>মোট ফিক্সড: <b>' + tf.toFixed(0) + ' ৳</b> (জনপ্রতি: ' + perF.toFixed(0) + ' ৳)</div></div>' +
+        '<h3>১. সদস্যভিত্তিক চূড়ান্ত হিসাব</h3><table><thead><tr><th>নাম</th><th>ভাড়া</th><th>ফিক্সড</th><th>গতমাস জের</th><th>অগ্রিম লেনদেন</th><th>মিল</th><th>বাজার</th><th>চলতি মিল জের</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+        (bazarRows ? '<h3>২. সাম্প্রতিক বাজারের তালিকা</h3><table><thead><tr><th>তারিখ</th><th>সদস্য</th><th>বিবরণ</th><th>টাকা</th></tr></thead><tbody>' + bazarRows + '</tbody></table>' : '') +
+        '<script>setTimeout(function(){window.print();},400);<\/script></body></html>';
+
+    printWin.document.open();
+    printWin.document.write(htmlDoc);
+    printWin.document.close();
+});
+
+document.getElementById('btnShareReport').addEventListener('click', function() {
+    if (navigator.share) {
+        navigator.share({ title: appData.messName, text: lastReportText }).catch(function() {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(lastReportText);
+        alert("হিসাব কপি হয়েছে! WhatsApp-এ পেস্ট করুন।");
+    }
+});
+
+var readyBadge = document.getElementById('jsReadyBadge');
+if (readyBadge) {
+    readyBadge.style.color = '#34d399';
+    readyBadge.innerText = '✅ সিস্টেম রেডি';
+}
+
+if (currentMessId) {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('bb_cache_' + currentMessId)); } catch(e) {}
+    startDashboard(c);
+}
+</script>
+</body>
+</html>
