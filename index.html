@@ -6,7 +6,9 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Bachelor Brothers - Multi-Mess Manager</title>
+    <title>MessGhor - Smart Mess & Meal Manager</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0b1120">
     <style>
@@ -39,10 +41,17 @@
         }
         .brand-hero { text-align: center; padding: 10px 10px 16px; }
         .brand-logo {
-            width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 16px;
-            background: var(--primary-grad); display: flex; align-items: center; justify-content: center;
-            font-size: 28px; box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+            width: 82px; height: 82px; margin: 0 auto 12px; border-radius: 20px;
+            background: #f8fafc; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; border: 2px solid #eab308;
+            box-shadow: 0 8px 24px rgba(234, 179, 8, 0.28);
         }
+        .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .header-brand-mini {
+            width: 30px; height: 30px; border-radius: 8px; overflow: hidden;
+            background: #f8fafc; border: 1px solid #eab308; flex-shrink: 0;
+        }
+        .header-brand-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-input); padding: 6px; border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--border-subtle); }
         .auth-tab-btn { padding: 11px; border: none; border-radius: 10px; background: transparent; color: var(--text-muted); font-weight: 700; cursor: pointer; font-size: 13px; transition: 0.2s; }
         .auth-tab-btn.active { background: var(--bg-panel); color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
@@ -165,9 +174,19 @@
     <div id="messAuthScreen">
         <div id="jsReadyBadge" style="text-align:center; font-size:11px; color:#f87171; margin-bottom:6px;">⏳ লোড হচ্ছে...</div>
         <div class="brand-hero">
-            <div class="brand-logo">🏠</div>
-            <h2 style="margin:0; font-size:22px;">Bachelor Brothers</h2>
-            <p style="color:#94a3b8; font-size:13px; margin:6px 0 0;">স্মার্ট মেস ম্যানেজমেন্ট ও ব্যাচেলর কমিউনিটি</p>
+            <div class="brand-logo" id="heroLogoContainer">
+                <img src="logo.png" alt="MessGhor Logo" onerror="this.style.display='none'; document.getElementById('fallbackSvgLogo').style.display='block';">
+                <svg id="fallbackSvgLogo" style="display:none; width:100%; height:100%;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" fill="#f8fafc"/>
+                    <path d="M16 44 L50 18 L84 44" fill="none" stroke="#d9a528" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="50" cy="40" r="6" fill="#d9a528" stroke="#035397" stroke-width="2.5"/>
+                    <circle cx="34" cy="43" r="5.5" fill="#d9a528" stroke="#035397" stroke-width="2.5"/>
+                    <circle cx="66" cy="43" r="5.5" fill="#d9a528" stroke="#035397" stroke-width="2.5"/>
+                    <text x="50" y="80" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#d9a528" stroke="#035397" stroke-width="1.5" text-anchor="middle">৳</text>
+                </svg>
+            </div>
+            <h2 style="margin:0; font-size:24px; letter-spacing:0.3px;">MessGhor</h2>
+            <p style="color:#94a3b8; font-size:13px; margin:5px 0 0;">স্মার্ট মেস ম্যানেজমেন্ট ও ব্যাচেলর কমিউনিটি</p>
         </div>
         <div class="auth-tabs">
             <button type="button" class="auth-tab-btn active" id="btnTabJoin">মেসে প্রবেশ করুন</button>
@@ -184,11 +203,11 @@
         <div id="createMessForm" class="box-panel" style="display:none;">
             <div class="input-group">
                 <label>মেসের নাম</label>
-                <input type="text" id="newMessNameInput" placeholder="যেমন: Bachelor Brothers">
+                <input type="text" id="newMessNameInput" placeholder="যেমন: Dream Mess">
             </div>
             <div class="input-group">
                 <label>ইউনিক মেস কোড (ইংরেজি অক্ষর ও সংখ্যা)</label>
-                <input type="text" id="newMessIdInput" placeholder="যেমন: bachelor-brothers" autocapitalize="none" autocorrect="off">
+                <input type="text" id="newMessIdInput" placeholder="যেমন: dream-mess-10" autocapitalize="none" autocorrect="off">
             </div>
             <div class="input-group">
                 <label>ম্যানেজার PIN (৪ ডিজিট)</label>
@@ -203,14 +222,20 @@
     <div id="mainAppScreen" style="display:none;">
         <div class="header-card">
             <div class="top-bar">
-                <span class="live-status" id="syncStatus">● লাইভ সিঙ্ক চালু</span>
+                <div style="display:flex; align-items:center; gap:7px;">
+                    <div class="header-brand-mini">
+                        <img src="logo.png" alt="MessGhor" onerror="this.parentElement.style.display='none'">
+                    </div>
+                    <span style="font-size:12px; font-weight:800; color:#f8fafc;">MessGhor</span>
+                    <span class="live-status" id="syncStatus">● লাইভ</span>
+                </div>
                 <div style="display:flex; gap:5px; flex-wrap:wrap;">
                     <button type="button" class="btn-small" id="btnSwitchMess">🚪 মেস বদল</button>
                     <button type="button" class="btn-small btn-lock" id="managerBtn">🔒 লক</button>
                 </div>
             </div>
             <div class="mess-title-row">
-                <h2 id="displayMessTitle" style="margin:0; font-size:18px;">Bachelor Brothers</h2>
+                <h2 id="displayMessTitle" style="margin:0; font-size:17px;">My Mess</h2>
                 <span id="displayMessCode" class="code-pill">Code: ... 📋</span>
             </div>
         </div>
@@ -384,7 +409,6 @@
 </nav>
 
 <script>
-// পুরনো ক্যাশ ও Service Worker স্বয়ংক্রিয়ভাবে পরিষ্কার করা
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(function(regs) {
         for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
@@ -595,11 +619,11 @@ function syncCloud() {
         })
         .then(function(data) {
             if (data) applyData(data);
-            st.innerText = "● লাইভ সিঙ্ক চালু";
+            st.innerText = "● লাইভ";
             st.classList.remove("offline");
         })
         .catch(function() {
-            st.innerText = "● অফলাইন মোড";
+            st.innerText = "● অফলাইন";
             st.classList.add("offline");
         });
 }
@@ -903,7 +927,6 @@ document.getElementById('btnResetMonth').addEventListener('click', function() {
     alert("সফল! এই মাসের মিল জের সবার 'গতমাস জের' ঘরে যোগ হয়েছে।");
 });
 
-// ================= খালা / বুয়া কমিউনিটি নিউজ ফিড =================
 function loadBuaFeed() {
     var listEl = document.getElementById('buaFeedList');
     if (!listEl) return;
@@ -946,7 +969,7 @@ function renderBuaFeed() {
 
         var cleanPhone = String(p.phone || '').replace(/[^0-9+]/g, '');
         var waPhone = cleanPhone.startsWith('01') ? '88' + cleanPhone : cleanPhone;
-        var waMsg = encodeURIComponent('আসসালামু আলাইকুম, Bachelor Brothers অ্যাপে "' + p.area + '" এলাকার খালা/বুয়া সংক্রান্ত পোস্টটি দেখে যোগাযোগ করছি।');
+        var waMsg = encodeURIComponent('আসসালামু আলাইকুম, MessGhor অ্যাপে "' + p.area + '" এলাকার খালা/বুয়া সংক্রান্ত পোস্টটি দেখে যোগাযোগ করছি।');
 
         return '<div class="feed-card ' + (isSolved ? 'solved' : '') + '">' +
             '<div class="feed-top">' + badge + '<span style="font-size:11px; color:#94a3b8;">' + escapeHtml(p.dateStr || '') + '</span></div>' +
@@ -1014,7 +1037,6 @@ document.getElementById('btnRefreshFeed').addEventListener('click', loadBuaFeed)
 document.getElementById('feedSearchArea').addEventListener('input', renderBuaFeed);
 document.getElementById('feedFilterType').addEventListener('change', renderBuaFeed);
 
-// ================= রিপোর্ট ও সরাসরি PDF ডাউনলোড =================
 function calcReport() {
     if (!appData) return;
     var tb = 0, tm = 0, totalRent = 0;
@@ -1036,7 +1058,7 @@ function calcReport() {
     var totalRefundToMembers = 0;
 
     var lines = [
-        '🏠 *' + appData.messName + ' - অগ্রিম ভাড়া ও মিল সমন্বয়*',
+        '🏠 *' + appData.messName + ' (MessGhor) - অগ্রিম ভাড়া ও মিল সমন্বয়*',
         'জনপ্রতি ফিক্সড: ' + perF.toFixed(0) + ' ৳',
         '------------------------'
     ];
@@ -1121,10 +1143,10 @@ document.getElementById('btnDownloadPdf').addEventListener('click', function() {
     var printWin = window.open('', '_blank');
     if (!printWin) return alert("পপ-আপ ব্লক করা আছে! ব্রাউজারে Allow Pop-ups দিন।");
 
-    var htmlDoc = '<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>' + escapeHtml(appData.messName) + ' - রিপোর্ট</title>' +
+    var htmlDoc = '<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>' + escapeHtml(appData.messName) + ' - MessGhor রিপোর্ট</title>' +
         '<style>body{font-family:Segoe UI,Arial,sans-serif;padding:20px;color:#1e293b}.header{text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:16px}.stats{display:flex;justify-content:space-between;background:#f1f5f9;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13px}table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:12px}th,td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center}th{background:#0f172a;color:#fff}td:first-child,th:first-child{text-align:left}@media print{.no-print{display:none}}</style></head><body>' +
         '<div class="no-print" style="text-align:right;margin-bottom:10px;"><button onclick="window.print()" style="padding:8px 16px;background:#2563eb;color:white;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">🖨️ Save as PDF / Print</button></div>' +
-        '<div class="header"><h1>🏠 ' + escapeHtml(appData.messName) + '</h1><p>মাসিক মেস হিসাব রিপোর্ট • তারিখ: ' + todayStr + ' • কোড: ' + currentMessId + '</p></div>' +
+        '<div class="header"><h1>🏠 ' + escapeHtml(appData.messName) + '</h1><p>MessGhor মাসিক মেস হিসাব রিপোর্ট • তারিখ: ' + todayStr + ' • কোড: ' + currentMessId + '</p></div>' +
         '<div class="stats"><div>মোট বাজার: <b>' + tb.toFixed(0) + ' ৳</b></div><div>মোট মিল: <b>' + tm + '</b></div><div>মিল রেট: <b>' + rate.toFixed(2) + ' ৳</b></div><div>মোট ফিক্সড: <b>' + tf.toFixed(0) + ' ৳</b> (জনপ্রতি: ' + perF.toFixed(0) + ' ৳)</div></div>' +
         '<h3>১. সদস্যভিত্তিক চূড়ান্ত হিসাব</h3><table><thead><tr><th>নাম</th><th>ভাড়া</th><th>ফিক্সড</th><th>গতমাস জের</th><th>অগ্রিম লেনদেন</th><th>মিল</th><th>বাজার</th><th>চলতি মিল জের</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
         (bazarRows ? '<h3>২. সাম্প্রতিক বাজারের তালিকা</h3><table><thead><tr><th>তারিখ</th><th>সদস্য</th><th>বিবরণ</th><th>টাকা</th></tr></thead><tbody>' + bazarRows + '</tbody></table>' : '') +
@@ -1137,7 +1159,7 @@ document.getElementById('btnDownloadPdf').addEventListener('click', function() {
 
 document.getElementById('btnShareReport').addEventListener('click', function() {
     if (navigator.share) {
-        navigator.share({ title: appData.messName, text: lastReportText }).catch(function() {});
+        navigator.share({ title: appData.messName + ' - MessGhor', text: lastReportText }).catch(function() {});
     } else if (navigator.clipboard) {
         navigator.clipboard.writeText(lastReportText);
         alert("হিসাব কপি হয়েছে! WhatsApp-এ পেস্ট করুন।");
