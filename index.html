@@ -186,7 +186,7 @@
                 </svg>
             </div>
             <h2 style="margin:0; font-size:24px; letter-spacing:0.3px;">MessGhor</h2>
-            <p style="color:#94a3b8; font-size:13px; margin:5px 0 0;">স্মার্ট মেস ম্যানেজমেন্ট ও ব্যাচেলর কমিউনিটি</p>
+            <p style="color:#94a3b8; font-size:13px; margin:5px 0 0;">সুরক্ষিত মেস ম্যানেজমেন্ট ও ব্যাচেলর কমিউনিটি</p>
         </div>
         <div class="auth-tabs">
             <button type="button" class="auth-tab-btn active" id="btnTabJoin">মেসে প্রবেশ করুন</button>
@@ -197,7 +197,11 @@
                 <label>মেস কোড (Mess ID)</label>
                 <input type="text" id="joinMessIdInput" placeholder="যেমন: bachelor-brothers" autocapitalize="none" autocorrect="off">
             </div>
-            <button type="button" class="btn btn-bazar" id="btnJoinSubmit">মেসে প্রবেশ করুন</button>
+            <div class="input-group">
+                <label>মেম্বার পাসকোড (Member Passcode)</label>
+                <input type="password" inputmode="numeric" id="joinPasscodeInput" placeholder="মেসের সিক্রেট পাসকোড (যেমন: 4589)">
+            </div>
+            <button type="button" class="btn btn-bazar" id="btnJoinSubmit">🔐 মেসে প্রবেশ করুন</button>
             <div id="authStatusMsg" style="margin-top:10px; font-size:12.5px; text-align:center; color:#fbbf24; font-weight:600;"></div>
         </div>
         <div id="createMessForm" class="box-panel" style="display:none;">
@@ -208,12 +212,19 @@
             <div class="input-group">
                 <label>ইউনিক মেস কোড (ইংরেজি অক্ষর ও সংখ্যা)</label>
                 <input type="text" id="newMessIdInput" placeholder="যেমন: dream-mess-10" autocapitalize="none" autocorrect="off">
+                <div id="idAvailabilityMsg" style="font-size:11.5px; margin-top:4px; font-weight:600;"></div>
             </div>
-            <div class="input-group">
-                <label>ম্যানেজার PIN (৪ ডিজিট)</label>
-                <input type="text" inputmode="numeric" id="newMessPinInput" placeholder="যেমন: 1234">
+            <div class="grid-equal">
+                <div class="input-group" style="margin-bottom:0;">
+                    <label>মেম্বার পাসকোড (সবার জন্য)</label>
+                    <input type="text" inputmode="numeric" id="newMemberPassInput" placeholder="যেমন: 4589">
+                </div>
+                <div class="input-group" style="margin-bottom:0;">
+                    <label>ম্যানেজার PIN (শুধু ম্যানেজার)</label>
+                    <input type="text" inputmode="numeric" id="newMessPinInput" placeholder="যেমন: 1234">
+                </div>
             </div>
-            <button type="button" class="btn btn-meal" id="btnCreateSubmit">নতুন মেস তৈরি ও চালু করুন</button>
+            <button type="button" class="btn btn-meal" id="btnCreateSubmit" style="margin-top:12px;">নতুন মেস তৈরি ও চালু করুন</button>
             <div id="createStatusMsg" style="margin-top:10px; font-size:12.5px; text-align:center; color:#fbbf24; font-weight:600;"></div>
         </div>
     </div>
@@ -313,6 +324,7 @@
             <div class="list-container" id="fixedHistoryList"></div>
 
             <div id="managerResetArea" style="display:none; margin-top:12px;">
+                <button type="button" class="btn" id="btnChangeSecurity" style="background:#1e293b; color:#fbbf24; border:1px solid #f59e0b; margin-bottom:8px;">🔑 পাসকোড ও ম্যানেজার PIN পরিবর্তন</button>
                 <button type="button" class="btn" id="btnBackupJson" style="background:#1e293b; color:#34d399; border:1px solid #10b981; margin-bottom:8px;">💾 JSON ডাটা ব্যাকআপ ডাউনলোড</button>
                 <button type="button" class="btn" id="btnResetMonth" style="background:rgba(239,68,68,0.2); color:#f87171; border:1px solid #ef4444;">🔄 মাস ক্লোজ ও নতুন মাস শুরু (মিল জের সমন্বয়সহ)</button>
             </div>
@@ -430,6 +442,7 @@ window.onerror = function(msg, url, line) {
 
 var FIREBASE_URL = "https://bachelor-brothers-80f14-default-rtdb.asia-southeast1.firebasedatabase.app";
 var currentMessId = localStorage.getItem('bb_active_mess_id') || "";
+var activePasscode = localStorage.getItem('bb_active_pass_' + currentMessId) || "";
 var appData = null;
 var isManager = false;
 var lastReportText = "";
@@ -457,6 +470,18 @@ function escapeHtml(str) {
     });
 }
 
+// SHA-256 Encryption Helper for PIN & Passcode
+async function hashSecret(secret, salt) {
+    var text = String(salt || 'messghor') + ":" + String(secret || '').trim();
+    if (window.crypto && window.crypto.subtle) {
+        var msgBuffer = new TextEncoder().encode(text);
+        var hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        var hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+    return btoa(unescape(encodeURIComponent(text)));
+}
+
 document.getElementById('btnTabJoin').addEventListener('click', function() {
     this.classList.add('active');
     document.getElementById('btnTabCreate').classList.remove('active');
@@ -471,9 +496,38 @@ document.getElementById('btnTabCreate').addEventListener('click', function() {
     document.getElementById('joinMessForm').style.display = 'none';
 });
 
-function handleJoinMess() {
-    var rawVal = document.getElementById('joinMessIdInput').value;
-    var id = cleanId(rawVal);
+// লাইভ মেস কোড অ্যাভেইলেবিলিটি চেক
+var idCheckTimer = null;
+document.getElementById('newMessIdInput').addEventListener('input', function() {
+    var raw = this.value;
+    var id = cleanId(raw);
+    var msgEl = document.getElementById('idAvailabilityMsg');
+    clearTimeout(idCheckTimer);
+    if (!id) {
+        msgEl.innerText = "";
+        return;
+    }
+    msgEl.style.color = "#94a3b8";
+    msgEl.innerText = "⏳ কোড যাচাই হচ্ছে...";
+    idCheckTimer = setTimeout(function() {
+        fetch(FIREBASE_URL + "/messes/" + id + "/messName.json?t=" + Date.now())
+            .then(function(r) { return r.json(); })
+            .then(function(existingName) {
+                if (existingName) {
+                    var randNum = Math.floor(100 + Math.random() * 899);
+                    msgEl.style.color = "#f87171";
+                    msgEl.innerText = '❌ "' + id + '" কোডটি ইতিমধ্যে ব্যবহৃত! যেমন: ' + id + '-' + randNum + ' দিন';
+                } else {
+                    msgEl.style.color = "#34d399";
+                    msgEl.innerText = '✅ "' + id + '" কোডটি খালি আছে!';
+                }
+            }).catch(function() { msgEl.innerText = ""; });
+    }, 500);
+});
+
+async function handleJoinMess() {
+    var id = cleanId(document.getElementById('joinMessIdInput').value);
+    var enteredPass = document.getElementById('joinPasscodeInput').value.trim();
     var statusMsg = document.getElementById('authStatusMsg');
     var btn = document.getElementById('btnJoinSubmit');
 
@@ -484,89 +538,126 @@ function handleJoinMess() {
     btn.innerText = "যাচাই হচ্ছে...";
     statusMsg.innerText = "সার্ভারের সাথে সংযোগ হচ্ছে...";
 
-    fetch(FIREBASE_URL + "/messes/" + id + ".json?t=" + Date.now())
-        .then(function(res) {
-            if (!res.ok) throw new Error("সার্ভার ব্লক করেছে (HTTP " + res.status + ")।");
-            return res.json();
-        })
-        .then(function(data) {
-            btn.innerText = "মেসে প্রবেশ করুন";
-            if (!data) {
-                statusMsg.innerText = '❌ "' + id + '" কোডে কোনো মেস পাওয়া যায়নি!';
+    try {
+        var res = await fetch(FIREBASE_URL + "/messes/" + id + ".json?t=" + Date.now());
+        if (!res.ok) throw new Error("সার্ভার ব্লক করেছে (HTTP " + res.status + ")।");
+        var data = await res.json();
+        btn.innerText = "🔐 মেসে প্রবেশ করুন";
+
+        if (!data) {
+            statusMsg.innerText = '❌ "' + id + '" কোডে কোনো মেস পাওয়া যায়নি!';
+            return;
+        }
+
+        // পুরনো মেস (যাতে এখনো memberPasscode সেট করা হয়নি) হলে মাইগ্রেশন সুবিধা
+        if (!data.memberPasscode) {
+            var setupPass = prompt("🔒 সিকিউরিটি আপগ্রেড: আপনার এই পুরনো মেসটি সুরক্ষিত করতে একটি নতুন 'মেম্বার পাসকোড' (যেমন: 4589) সেট করুন:");
+            if (!setupPass || !setupPass.trim()) {
+                statusMsg.innerText = "⚠️ মেসে ঢুকতে একটি পাসকোড সেট করা আবশ্যক!";
                 return;
             }
-            statusMsg.innerText = "";
-            currentMessId = id;
-            localStorage.setItem('bb_active_mess_id', id);
-            startDashboard(data);
-        })
-        .catch(function(e) {
-            btn.innerText = "মেসে প্রবেশ করুন";
-            statusMsg.innerText = "❌ সমস্যা হয়েছে: " + e.message;
-        });
+            data.memberPasscode = setupPass.trim();
+            if (data.managerPin && !data.managerPinHash) {
+                data.managerPinHash = await hashSecret(data.managerPin, id);
+                delete data.managerPin;
+            }
+            await fetch(FIREBASE_URL + "/messes/" + id + ".json", {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            alert("✅ পাসকোড সেট হয়েছে! আপনার মেম্বারদের এই পাসকোডটি জানিয়ে দিন: " + data.memberPasscode);
+            enteredPass = data.memberPasscode;
+        }
+
+        if (!enteredPass) {
+            statusMsg.innerText = "⚠️ মেম্বার পাসকোড লিখুন!";
+            return;
+        }
+        if (String(data.memberPasscode) !== String(enteredPass)) {
+            statusMsg.innerText = "❌ ভুল মেম্বার পাসকোড! সঠিক পাসকোড দিন।";
+            return;
+        }
+
+        statusMsg.innerText = "";
+        currentMessId = id;
+        activePasscode = enteredPass;
+        localStorage.setItem('bb_active_mess_id', id);
+        localStorage.setItem('bb_active_pass_' + id, enteredPass);
+        startDashboard(data);
+    } catch (e) {
+        btn.innerText = "🔐 মেসে প্রবেশ করুন";
+        statusMsg.innerText = "❌ সমস্যা হয়েছে: " + e.message;
+    }
 }
 
 document.getElementById('btnJoinSubmit').addEventListener('click', handleJoinMess);
-document.getElementById('joinMessIdInput').addEventListener('keypress', function(e) {
+document.getElementById('joinPasscodeInput').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') handleJoinMess();
 });
 
-function handleCreateMess() {
+async function handleCreateMess() {
     var name = document.getElementById('newMessNameInput').value.trim();
     var id = cleanId(document.getElementById('newMessIdInput').value);
+    var memberPass = document.getElementById('newMemberPassInput').value.trim();
     var pin = document.getElementById('newMessPinInput').value.trim();
     var statusMsg = document.getElementById('createStatusMsg');
     var btn = document.getElementById('btnCreateSubmit');
 
-    if (!name || !id || !pin) {
-        statusMsg.innerText = "⚠️ মেসের নাম, ইংরেজি কোড এবং PIN সবগুলো লিখুন!";
+    if (!name || !id || !memberPass || !pin) {
+        statusMsg.innerText = "⚠️ মেসের নাম, ইউনিক কোড, মেম্বার পাসকোড এবং ম্যানেজার PIN সবগুলো লিখুন!";
         return;
     }
-    btn.innerText = "তৈরি হচ্ছে...";
-    statusMsg.innerText = "নতুন মেস তৈরি হচ্ছে...";
+    if (memberPass.length < 4 || pin.length < 4) {
+        statusMsg.innerText = "⚠️ পাসকোড ও PIN কমপক্ষে ৪ ডিজিটের দিন!";
+        return;
+    }
 
-    fetch(FIREBASE_URL + "/messes/" + id + ".json?t=" + Date.now())
-        .then(function(res) {
-            if (!res.ok) throw new Error("Firebase রিড ব্লক করেছে (Status " + res.status + ")");
-            return res.json();
-        })
-        .then(function(existing) {
-            if (existing) {
-                btn.innerText = "নতুন মেস তৈরি ও চালু করুন";
-                statusMsg.innerText = "⚠️ এই মেস কোডটি আগে থেকেই আছে! অন্য কোড দিন।";
-                return null;
-            }
-            var payload = {
-                messName: name,
-                managerPin: pin,
-                members: [
-                    { id: 1, name: "Member 1", rent: 0, prevBalance: 0 },
-                    { id: 2, name: "Member 2", rent: 0, prevBalance: 0 }
-                ],
-                bazarLogs: [], mealLogs: [], fixedCosts: []
-            };
-            return fetch(FIREBASE_URL + "/messes/" + id + ".json", {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            }).then(function(putRes) {
-                if (!putRes.ok) throw new Error("Firebase সেভ ব্লক করেছে (Status " + putRes.status + ")");
-                return payload;
-            });
-        })
-        .then(function(createdPayload) {
-            if (!createdPayload) return;
+    btn.innerText = "তৈরি হচ্ছে...";
+    statusMsg.innerText = "নতুন সুরক্ষিত মেস তৈরি হচ্ছে...";
+
+    try {
+        var checkRes = await fetch(FIREBASE_URL + "/messes/" + id + ".json?t=" + Date.now());
+        if (!checkRes.ok) throw new Error("Firebase রিড ব্লক করেছে (Status " + checkRes.status + ")");
+        var existing = await checkRes.json();
+
+        if (existing) {
             btn.innerText = "নতুন মেস তৈরি ও চালু করুন";
-            statusMsg.innerText = "";
-            currentMessId = id;
-            isManager = true;
-            localStorage.setItem('bb_active_mess_id', id);
-            startDashboard(createdPayload);
-        })
-        .catch(function(e) {
-            btn.innerText = "নতুন মেস তৈরি ও চালু করুন";
-            statusMsg.innerText = "❌ সমস্যা হয়েছে: " + e.message;
+            statusMsg.innerText = "⚠️ এই মেস কোডটি আগে থেকেই আছে! অন্য কোড দিন।";
+            return;
+        }
+
+        var pinHash = await hashSecret(pin, id);
+        var payload = {
+            messName: name,
+            memberPasscode: memberPass,
+            managerPinHash: pinHash,
+            members: [
+                { id: 1, name: "Member 1", rent: 0, prevBalance: 0 },
+                { id: 2, name: "Member 2", rent: 0, prevBalance: 0 }
+            ],
+            bazarLogs: [], mealLogs: [], fixedCosts: []
+        };
+
+        var putRes = await fetch(FIREBASE_URL + "/messes/" + id + ".json", {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
         });
+        if (!putRes.ok) throw new Error("Firebase সেভ ব্লক করেছে (Status " + putRes.status + ")");
+
+        btn.innerText = "নতুন মেস তৈরি ও চালু করুন";
+        statusMsg.innerText = "";
+        currentMessId = id;
+        activePasscode = memberPass;
+        isManager = true;
+        localStorage.setItem('bb_active_mess_id', id);
+        localStorage.setItem('bb_active_pass_' + id, memberPass);
+        startDashboard(payload);
+    } catch (e) {
+        btn.innerText = "নতুন মেস তৈরি ও চালু করুন";
+        statusMsg.innerText = "❌ সমস্যা হয়েছে: " + e.message;
+    }
 }
 
 document.getElementById('btnCreateSubmit').addEventListener('click', handleCreateMess);
@@ -590,7 +681,9 @@ function startDashboard(data) {
 function applyData(data) {
     appData = {
         messName: data.messName || currentMessId,
-        managerPin: String(data.managerPin || "1234"),
+        memberPasscode: String(data.memberPasscode || activePasscode || ""),
+        managerPinHash: String(data.managerPinHash || ""),
+        managerPin: data.managerPin ? String(data.managerPin) : "",
         members: (data.members || [{ id: 1, name: "Member 1", rent: 0, prevBalance: 0 }]).map(function(m) {
             return {
                 id: m.id,
@@ -618,7 +711,14 @@ function syncCloud() {
             return res.json();
         })
         .then(function(data) {
-            if (data) applyData(data);
+            if (data) {
+                if (data.memberPasscode && activePasscode && String(data.memberPasscode) !== String(activePasscode)) {
+                    alert("⚠️ মেসের পাসকোড পরিবর্তন করা হয়েছে! অনুগ্রহ করে নতুন পাসকোড দিয়ে আবার প্রবেশ করুন।");
+                    logoutMess();
+                    return;
+                }
+                applyData(data);
+            }
             st.innerText = "● লাইভ";
             st.classList.remove("offline");
         })
@@ -636,7 +736,22 @@ function saveCloud() {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(appData)
+    }).then(function(res) {
+        if (!res.ok) {
+            alert("⚠️ ডাটা সেভ হয়নি! পাসকোড বা ইন্টারনেট সংযোগ চেক করুন।");
+        }
     });
+}
+
+function logoutMess() {
+    localStorage.removeItem('bb_active_mess_id');
+    currentMessId = "";
+    activePasscode = "";
+    isManager = false;
+    clearInterval(syncTimer);
+    document.getElementById('mainAppScreen').style.display = 'none';
+    document.getElementById('bottomNav').style.display = 'none';
+    document.getElementById('messAuthScreen').style.display = 'block';
 }
 
 function checkMealReminder() {
@@ -677,31 +792,52 @@ document.querySelectorAll('.nav-item').forEach(function(btn) {
 });
 
 document.getElementById('btnSwitchMess').addEventListener('click', function() {
-    if (confirm("অন্য মেসে যেতে চান?")) {
-        localStorage.removeItem('bb_active_mess_id');
-        currentMessId = "";
-        isManager = false;
-        clearInterval(syncTimer);
-        document.getElementById('mainAppScreen').style.display = 'none';
-        document.getElementById('bottomNav').style.display = 'none';
-        document.getElementById('messAuthScreen').style.display = 'block';
-    }
+    if (confirm("অন্য মেসে যেতে চান?")) logoutMess();
 });
 
 document.getElementById('displayMessCode').addEventListener('click', function() {
-    if (navigator.clipboard) navigator.clipboard.writeText(currentMessId);
-    alert("মেস কোড কপি হয়েছে: " + currentMessId);
+    var shareInfo = "Mess Code: " + currentMessId + "\nPasscode: " + appData.memberPasscode;
+    if (navigator.clipboard) navigator.clipboard.writeText(shareInfo);
+    alert("মেস কোড ও পাসকোড কপি হয়েছে:\n" + shareInfo);
 });
 
-document.getElementById('managerBtn').addEventListener('click', function() {
+document.getElementById('managerBtn').addEventListener('click', async function() {
     if (isManager) {
         isManager = false;
+        renderAll();
     } else {
         var pin = prompt("ম্যানেজার PIN দিন:");
-        if (pin === appData.managerPin) isManager = true;
-        else if (pin !== null) alert("ভুল PIN!");
+        if (pin === null) return;
+        var inputHash = await hashSecret(pin, currentMessId);
+        if ((appData.managerPinHash && inputHash === appData.managerPinHash) || (appData.managerPin && pin === appData.managerPin)) {
+            isManager = true;
+            if (!appData.managerPinHash) {
+                appData.managerPinHash = inputHash;
+                delete appData.managerPin;
+                saveCloud();
+            }
+            renderAll();
+        } else {
+            alert("❌ ভুল ম্যানেজার PIN!");
+        }
     }
-    renderAll();
+});
+
+// পাসকোড ও ম্যানেজার PIN পরিবর্তন বাটন
+document.getElementById('btnChangeSecurity').addEventListener('click', async function() {
+    if (!isManager) return;
+    var newPass = prompt("নতুন মেম্বার পাসকোড দিন (আগেরটি রাখতে চাইলে আগেরটিই লিখুন):", appData.memberPasscode);
+    if (!newPass || newPass.trim().length < 4) return alert("কমপক্ষে ৪ ডিজিটের পাসকোড দিন!");
+    var newPin = prompt("নতুন ম্যানেজার PIN দিন (কমপক্ষে ৪ ডিজিট):");
+    if (!newPin || newPin.trim().length < 4) return alert("কমপক্ষে ৪ ডিজিটের PIN দিন!");
+
+    appData.memberPasscode = newPass.trim();
+    appData.managerPinHash = await hashSecret(newPin.trim(), currentMessId);
+    delete appData.managerPin;
+    activePasscode = appData.memberPasscode;
+    localStorage.setItem('bb_active_pass_' + currentMessId, activePasscode);
+    saveCloud();
+    alert("✅ পাসকোড ও নতুন ম্যানেজার PIN আপডেট হয়েছে!");
 });
 
 document.getElementById('logFilterMember').addEventListener('change', renderAll);
@@ -1172,10 +1308,12 @@ if (readyBadge) {
     readyBadge.innerText = '✅ সিস্টেম রেডি';
 }
 
-if (currentMessId) {
+if (currentMessId && activePasscode) {
     var c = null;
     try { c = JSON.parse(localStorage.getItem('bb_cache_' + currentMessId)); } catch(e) {}
     startDashboard(c);
+} else if (currentMessId) {
+    document.getElementById('joinMessIdInput').value = currentMessId;
 }
 </script>
 </body>
