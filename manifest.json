@@ -4,8 +4,8 @@
   "display": "standalone",
   "name": "Bachelor Meal",
   "orientation": "any",
-  "scope": "/",
+  "scope": "/BachelorBrothers",
   "short_name": "BMS",
-  "start_url": "/",
+  "start_url": "/BachelorBrothers",
   "theme_color": "#35bf8f"
 }
